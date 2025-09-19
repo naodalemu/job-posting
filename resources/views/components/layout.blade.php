@@ -29,12 +29,14 @@
                 <a href="/">Companies</a>
             </div>
 
-            <div>
+            <div class="font-bold flex gap-6">
                 @auth
                     <a href="/jobs/create">Post a Job</a>
-                    {{-- <x-forms.form method="POST" action="/logout">
-                        <x-forms.button type="submit">Log Out</x-forms.button>
-                    </x-forms.form> --}}
+                    <form method="POST" action="/logout">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Log Out</button>
+                    </form>
                 @endauth
                 @guest
                     <div class="space-x-6 font-bold">
