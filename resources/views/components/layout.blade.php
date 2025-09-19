@@ -23,14 +23,25 @@
                 </a>
             </div>
             <div class="space-x-6 font-bold">
-                <a href="/jobs">Jobs</a>
-                <a href="/jobs">Careers</a>
-                <a href="/jobs">Salaries</a>
-                <a href="/jobs">Companies</a>
+                <a href="/">Jobs</a>
+                <a href="/">Careers</a>
+                <a href="/">Salaries</a>
+                <a href="/">Companies</a>
             </div>
 
             <div>
-                <a href="">Post a Job</a>
+                @auth
+                    <a href="/jobs/create">Post a Job</a>
+                    {{-- <x-forms.form method="POST" action="/logout">
+                        <x-forms.button type="submit">Log Out</x-forms.button>
+                    </x-forms.form> --}}
+                @endauth
+                @guest
+                    <div class="space-x-6 font-bold">
+                        <a href="/register">Sign Up</a>
+                        <a href="/login">Log In</a>
+                    </div>
+                @endguest
             </div>
         </nav>
 

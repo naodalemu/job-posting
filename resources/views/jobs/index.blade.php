@@ -3,10 +3,15 @@
         <section class="text-center pt-6">
             <h1 class="font-bold text-4xl">Let's Find Your Next Job</h1>
 
-            <form action="" method="post" class="mt-6">
+            {{-- <form action="" method="post" class="mt-6">
                 <input type="text" name="" placeholder="Web Developer..." id=""
                     class="rounded-xl text-md px-5 py-3 border border-white/10 bg-white/5 w-full max-w-xl">
-            </form>
+            </form> --}}
+
+            <x-forms.form action="/search">
+                <x-forms.input :label="false" name="q" placeholder="Web Developer..." class="rounded-xl text-md px-5 py-3 border border-white/10 bg-white/5 w-full max-w-xl"></x-forms.input>
+
+            </x-forms.form>
         </section>
         <section class="pt-10">
             <x-section-heading class="mb-6">Featured Jobs</x-section-heading>
